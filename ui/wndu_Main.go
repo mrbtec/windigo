@@ -3,6 +3,8 @@
 package ui
 
 import (
+	"runtime"
+
 	"github.com/rodrigocfd/windigo/win"
 )
 
@@ -74,6 +76,9 @@ func NewMainDlg(opts *VarOptsMainDlg) *Main {
 //
 // Panics on error.
 func (me *Main) RunAsMain() int {
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
 	initalGuiSetup()
 
 	createGlobalUiFont() // will be applied to native controls
