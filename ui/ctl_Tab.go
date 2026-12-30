@@ -128,7 +128,7 @@ func (me *Tab) defaultMessageHandlers(parent Parent, titles []string, selTab int
 	for i := 0; i < len(titles); i++ {
 		me.children = append(me.children, // create the Control containers
 			NewControl(parent, OptsControl().
-				ExStyle(co.WS_EX_LEFT).
+				ExStyle(co.WS_EX_LEFT|co.WS_EX_CONTROLPARENT).
 				tabOwner(me)))
 	}
 

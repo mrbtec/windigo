@@ -82,7 +82,7 @@ func (me *IFileOperation) AddRef(releaser *win.OleReleaser) *IFileOperation {
 func (me *IFileOperation) Advise(fops *IFileOperationProgressSink) (uint32, error) {
 	var cookie uint32
 	ret, _, _ := syscall.SyscallN(
-		utl.Vt[_IFileOpenDialogVt](me.Ppvt()).Advise,
+		utl.Vt[_IFileOperationVt](me.Ppvt()).Advise,
 		me.Ppvt(),
 		fops.Ppvt(),
 		uintptr(unsafe.Pointer(&cookie)))

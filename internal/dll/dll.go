@@ -41,17 +41,22 @@ var (
 
 // Loads the procName system procedure into pDestProc address.
 func (me *SystemDll) Load(pDestProc **syscall.Proc, procName string) uintptr {
-	if pProc := atomic.LoadPointer((*unsafe.Pointer)(unsafe.Pointer(pDestProc))); pProc != nil {
+	pSlot := (*unsafe.Pointer)(unsafe.Pointer(pDestProc))
+	if pProc := atomic.LoadPointer(pSlot); pProc != nil {
 		return (*syscall.Proc)(pProc).Addr() // already cached
 	}
 
 	dllMutex.Lock()
 	defer dllMutex.Unlock()
 
+	if pProc := atomic.LoadPointer(pSlot); pProc != nil {
+		return (*syscall.Proc)(pProc).Addr() // cached while waiting for lock
+	}
 	if me.dll == nil {
 		me.dll = syscall.MustLoadDLL(me.name)
 	}
 
-	*pDestProc = me.dll.MustFindProc(procName)
-	return (*pDestProc).Addr()
+	pProc := me.dll.MustFindProc(procName)
+	atomic.StorePointer(pSlot, unsafe.Pointer(pProc))
+	return pProc.Addr()
 }

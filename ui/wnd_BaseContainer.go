@@ -152,7 +152,7 @@ func (me *_BaseContainer) runModalLoop(processDlgMsgs bool) {
 		// If a child window, will retrieve its top-level parent.
 		// If a top-level, use itself.
 		hWndTopLevel, _ := pMsg.HWnd.GetAncestor(co.GA_ROOT)
-		if hWndTopLevel != 0 {
+		if hWndTopLevel == 0 {
 			hWndTopLevel = me.hWnd
 		}
 
